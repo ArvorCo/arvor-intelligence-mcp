@@ -1,5 +1,6 @@
 {
   "name": "arvor",
+  "description": "Official Arvor Intelligence plugin marketplace for Brazil territorial & location intelligence.",
   "owner": { "name": "Arvor", "url": "https://arvor.co" },
   "plugins": [
     {

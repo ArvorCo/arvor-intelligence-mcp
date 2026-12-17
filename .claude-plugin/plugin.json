@@ -6,6 +6,8 @@
   "homepage": "https://intelligence.arvor.co/developers",
   "repository": "https://github.com/ArvorCo/arvor-intelligence-mcp",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://intelligence.arvor.co/privacidade",
   "keywords": ["brazil", "brasil", "cep", "censo", "ibge", "geomarketing", "location-intelligence", "mcp"],
   "skills": "./skills",
   "userConfig": {
