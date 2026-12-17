@@ -1,7 +1,7 @@
 {
   "name": "arvor-intelligence",
   "displayName": "Arvor Intelligence",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Brazil territorial intelligence by CEP, address, coordinates or municipality: remote pay-per-use MCP server (7 free tools, no key needed) and Agent Skills.",
   "author": {
     "name": "Arvor",

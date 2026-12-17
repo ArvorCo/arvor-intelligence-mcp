@@ -1,9 +1,5 @@
 # Arvor Intelligence — MCP Server, Plugins & Agent Skills
 
-<p align="center">
-  <img src="assets/icon.png" alt="Arvor Intelligence" width="96" height="96" />
-</p>
-
 **Territorial & Location Intelligence for all 5,570 municipalities, census tracts, and 8-digit CEPs in Brazil.**
 Income estimates, IBGE Census 2022, education, demographics, safety, real estate prices (m²), CNPJ business fabric, FIIs, agriculture, climate, and the **Arvor Territorial Index (0–1000)** — every number backed by source, reference date, method (`measured` vs `estimated`), and caveats.
 
