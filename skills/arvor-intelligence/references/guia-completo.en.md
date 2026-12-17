@@ -257,7 +257,7 @@ On the MCP, API errors arrive as a JSON-RPC error with `data.httpStatus` and `da
 
 ### `search_fii_properties`
 
-Property and land declarations by FIIs (Brazilian real estate funds), by IBGE municipality, fund, B3 ticker or ISIN in term, name, or radius in meters (latitude and longitude together). Points are estimated from the address or development. Check geocoding, cityBasis and locationReview for the source and limits. A declaration is not the same as a single building. A fund's segment does not confirm how the property is used. Use event to filter positive vacancy, an increase since the previous quarter, works in progress, or simultaneous vacancy and delinquency (vacant_delinquent). previous only compares equivalent declarations.
+Property and land declarations by FIIs (Brazilian real estate funds), filtered by IBGE municipality, fund, B3 ticker or ISIN in term, name, or radius in meters (latitude and longitude together). Coordinates are estimated from the address or development; the geocoding, cityBasis and locationReview fields detail the source and limits. A declaration is not the same as a single building and a fund's segment does not confirm property usage. The event parameter filters positive vacancy, quarter-over-quarter increase, works in progress, or simultaneous vacancy and delinquency (vacant_delinquent). The previous field compares only equivalent declarations.
 
 - Equivalent HTTP route: `POST /v1/cvm/properties`
 - Permission: `geo:read`
@@ -314,7 +314,7 @@ Property and land declarations by FIIs (Brazilian real estate funds), by IBGE mu
 
 ### `lookup_public_companies`
 
-Looks up listed companies by ticker, name, street or CEP (Brazilian postal code) in term, by the CNPJ (Brazilian company ID) of a company or investee in cnpj, or by IBGE municipality. Headquarters and mailing addresses are CVM administrative addresses. A stake does not prove control. Keep individual and consolidated accounts apart. Do not infer local revenue, credit or open stores. Signals from announcements require reading the source.
+Looks up listed companies by ticker, name, street or CEP (Brazilian postal code) in term, by the CNPJ (Brazilian company ID) of a company or investee in cnpj, or by IBGE municipality. Headquarters and mailing addresses are CVM administrative addresses. A stake does not establish control; individual and consolidated accounts are returned separately. Registry records do not represent local revenue, creditworthiness, or open store counts; filing signals reference the official source.
 
 - Equivalent HTTP route: `POST /v1/cvm/companies`
 - Permission: `geo:read`
@@ -350,7 +350,7 @@ Looks up listed companies by ticker, name, street or CEP (Brazilian postal code)
 
 ### `enrich_cep`
 
-Enriches a Brazilian CEP (postal code) down to census tract / zone / local granularity, returning the Arvor Index, auditable metrics (measured vs. estimated), uncertainty, caveats and `dataBasis` (income in reference-month values and education level from PNAD, estimated with IBGE's 2022 Census and PNAD Contínua). When citing income, education level or the index, state the reference and that they are estimates. When the business fabric layer is loaded, the response also carries the `businessFabric` block (aggregates from the Receita Federal CNPJ registry, with the reference month): a score from 0 to 1000 and band, data level (the CEP itself, the CEP's region or the municipality), counts of active companies, openings and closures, components and rates for the CEP's region or the municipality, standout segments and activities with the comparison to Brazil, and the signals emerging area, concentrated registration address, business potential above what the estimated income would suggest, and municipality with registrations attracted by a tax incentive (`flags.attractedRegistrations`: many companies registered there operate elsewhere, a practice allowed by law; company counts do not reflect only local activity and the score is null because it is not comparable). A null value is data withheld to preserve confidentiality, never zero. It carries no CNPJ, names or addresses of companies. When there is a business fabric score, it enters the Arvor Index with a weight of 15% (`score.modelVersion` ends in v1.3) and the `scoreWithoutFabric` field carries, for comparison only, the index of the same place without the business fabric. Without that score, the Arvor Index is computed without the business fabric (`score.modelVersion` ends in v1.2).
+Enriches a Brazilian CEP (postal code) down to census tract / zone / local granularity, returning the Arvor Index, auditable metrics (measured vs. estimated), uncertainty, caveats and `dataBasis` (income in reference-month values and education level from PNAD, estimated with IBGE's 2022 Census and PNAD Contínua). When the business fabric layer is loaded, the response also carries the `businessFabric` block (aggregates from the Receita Federal CNPJ registry, with the reference month): a score from 0 to 1000 and band, data level (the CEP itself, the CEP's region or the municipality), counts of active companies, openings and closures, components and rates for the CEP's region or the municipality, standout segments and activities with the comparison to Brazil, and the signals emerging area, concentrated registration address, business potential above what the estimated income would suggest, and municipality with registrations attracted by a tax incentive (`flags.attractedRegistrations`: many companies registered there operate elsewhere, a practice allowed by law; company counts do not reflect only local activity and the score is null because it is not comparable). A null value is data withheld to preserve confidentiality, never zero. It carries no CNPJ, names or addresses of companies. When there is a business fabric score, it enters the Arvor Index with a weight of 15% (`score.modelVersion` ends in v1.3) and the `scoreWithoutFabric` field carries, for comparison only, the index of the same place without the business fabric. Without that score, the Arvor Index is computed without the business fabric (`score.modelVersion` ends in v1.2).
 
 - Equivalent HTTP route: `GET /v1/enrich/cep/:cep`
 - Permission: `geo:read`
@@ -608,7 +608,7 @@ Sends a contextual follow-up question about an existing territorial analysis run
   "properties": {
     "runId": {
       "type": "string",
-      "description": "The runId identifier returned by run_territorial_analysis."
+      "description": "Unique identifier (runId) of an existing territorial analysis run."
     },
     "question": {
       "type": "string",
@@ -645,7 +645,7 @@ Returns the rural, climate and logistics territorial profile of a Brazilian muni
 
 ### `get_income_distribution`
 
-Monthly income by IBGE municipality. Mean, first quartile, median, third quartile and sample maximum. Distinguish the municipal estimate, PNAD by sampling domain and the municipal Census by person. No individual inferences. Free lookup with geo:read. Preserve sources, methods, bases and caveats.
+Monthly income by IBGE municipality: mean, first quartile, median, third quartile and sample maximum. Separates the municipal estimate, PNAD by sampling domain, and the municipal Census per-person distribution. Strictly aggregate data with no individual inferences. Free lookup with geo:read; includes sources, methods, bases and caveats.
 
 - Equivalent HTTP route: `GET /v1/municipalities/:municipioIbgeId/income-distribution`
 - Permission: `geo:read`
@@ -670,7 +670,7 @@ Monthly income by IBGE municipality. Mean, first quartile, median, third quartil
 
 ### `get_municipal_gdp`
 
-Total municipal GDP from IBGE in 2023 reais, population, GDP per capita calculated by Arvor and IPCA-adjusted equivalents. Includes the immediate region and the historical microregion. Provide the municipal IBGE code. Updated prices do not measure production in another year. No neighborhood or radius GDP. Free lookup with geo:read. Preserve sources, methods, bases and caveats.
+Total municipal GDP from IBGE in 2023 reais, population, GDP per capita calculated by Arvor, and IPCA-adjusted equivalents, queried by 7-digit IBGE municipality code. Includes immediate region and historical microregion. IPCA-adjusted values do not measure production from another year; municipality-level only (no neighborhood or radius GDP). Free lookup with geo:read; includes sources, methods, bases and caveats.
 
 - Equivalent HTTP route: `GET /v1/municipalities/:municipioIbgeId/gdp`
 - Permission: `geo:read`
@@ -695,7 +695,7 @@ Total municipal GDP from IBGE in 2023 reais, population, GDP per capita calculat
 
 ### `get_municipal_census`
 
-2022 Census by IBGE municipality. Religion (ages 10 and over) and household internet are sample estimates. Color or race, number of ethnicities and Indigenous languages come from the universe. Descriptive municipal use, with no individual profile, segmentation or score. Free lookup with geo:read. Preserve sources, methods, bases and caveats.
+2022 Census by IBGE municipality. Religion (ages 10 and over) and household internet are sample estimates. Color or race, number of ethnicities and Indigenous languages come from the universe. Descriptive municipal use, with no individual profile, segmentation or score. Free lookup with geo:read; includes sources, methods, bases and caveats.
 
 - Equivalent HTTP route: `GET /v1/municipalities/:municipioIbgeId/census`
 - Permission: `geo:read`
@@ -816,7 +816,7 @@ Retrieves a territorial report that was already run, with its history of follow-
   "properties": {
     "runId": {
       "type": "string",
-      "description": "The runId identifier returned by run_territorial_analysis."
+      "description": "Unique identifier (runId) of an existing territorial analysis run."
     }
   }
 }
@@ -919,7 +919,7 @@ Lists the public catalog of territorial playbooks and their costs in credits (fr
 
 ### `get_started`
 
-Start here. No key and no cost: explains what Arvor Intelligence delivers, how the person signs up (the account starts with 100 credits), how to authenticate, which tools work without a key, how much each operation costs and how to buy credits.
+No key and no cost: returns an overview of Arvor Intelligence data coverage, welcome credits (100), authentication methods, key-free operations, credit pricing, and available credit packs.
 
 - Equivalent HTTP route: `GET /v1/agents/guide`
 - Permission: none (answers without a key)
@@ -936,7 +936,7 @@ Start here. No key and no cost: explains what Arvor Intelligence delivers, how t
 
 ### `get_pricing`
 
-No key and no cost: price list in credits per operation and per tool, credit packs in reais (BRL) with the price per credit, and the permission each tool requires. Use it before a paid call to tell the person how much it will cost.
+No key and no cost: returns the price list in credits per operation, cumulative credit packs in BRL with price per credit, and the required scope for each operation.
 
 - Equivalent HTTP route: `GET /v1/billing/catalog`
 - Permission: none (answers without a key)
@@ -953,7 +953,7 @@ No key and no cost: price list in credits per operation and per tool, credit pac
 
 ### `start_signup`
 
-No key and no cost: starts a person's sign-up or connection from the agent. Returns a link and an eight-letter code to show the person, and a deviceCode to keep in this session. They open the link, sign in or create the account (100 welcome credits), check the code and approve, choosing the key's credit limit. Then call check_signup to receive the API key. Accepting the terms and approving are always up to the person: never approve on their behalf. The code is valid for 15 minutes.
+No key and no cost: initiates a browser-approved sign-up or account connection request (100 welcome credits). Returns an approval URL, an eight-letter verification code, a deviceCode, and expiration time (15 minutes).
 
 - Equivalent HTTP route: `POST /v1/agents/connect`
 - Permission: none (answers without a key)
@@ -969,7 +969,7 @@ No key and no cost: starts a person's sign-up or connection from the agent. Retu
       "type": "string",
       "minLength": 2,
       "maxLength": 60,
-      "description": "Name of the agent or app, shown to the person on the approval screen (letters, numbers, spaces, periods, hyphens and underscores). Example: Claude Code."
+      "description": "Application name displayed on the browser approval screen (letters, numbers, spaces, periods, hyphens and underscores). Example: My App."
     }
   }
 }
@@ -977,7 +977,7 @@ No key and no cost: starts a person's sign-up or connection from the agent. Retu
 
 ### `check_signup`
 
-No key and no cost: checks the request opened with start_signup. While the person has not answered, returns status pending; call again every 5 seconds. When they approve, returns the API key only once, with the permissions, the credit limit and the validity (90 days). Keep the key in the MCP client configuration or in an environment variable and do not repeat it in the conversation.
+No key and no cost: checks the status of an open browser connection request by deviceCode. Returns pending (suggested polling interval: 5 seconds), expired, or approved with a single-use API key, granted scopes, credit limit, and validity (90 days).
 
 - Equivalent HTTP route: `POST /v1/agents/connect/token`
 - Permission: none (answers without a key)
@@ -994,7 +994,7 @@ No key and no cost: checks the request opened with start_signup. While the perso
   "properties": {
     "deviceCode": {
       "type": "string",
-      "description": "The deviceCode returned by start_signup."
+      "description": "Identifier (deviceCode) of an open connection request."
     }
   }
 }
@@ -1002,7 +1002,7 @@ No key and no cost: checks the request opened with start_signup. While the perso
 
 ### `get_municipality_overview`
 
-Free and no API key required: returns all public Hero indicators for any of Brazil's 5,570 municipalities from its 7-digit IBGE code (call suggest_locations first if you only have the city name). Includes Arvor Index, household income (P25/P50/P75/mean with 90% CI), higher education share, IPEA homicide rate, FipeZAP residential sale and rent per m², Census 2022 population, and municipal GDP — each with method, source, reference date, and caveats. Null means missing or suppressed, never zero.
+Free and no API key required: returns public municipal indicators for any of Brazil's 5,570 municipalities from its 7-digit IBGE code. Includes Arvor Index, household income (P25/P50/P75/mean with 90% CI), higher education share, IPEA homicide rate, FipeZAP residential sale and rent per m², Census 2022 population, and municipal GDP — each with method, source, reference date, and caveats. Null indicates missing or statistically suppressed data, never zero.
 
 - Equivalent HTTP route: `GET /v1/public/municipalities/:municipioIbgeId`
 - Permission: none (answers without a key)
@@ -1027,7 +1027,7 @@ Free and no API key required: returns all public Hero indicators for any of Braz
 
 ### `create_credit_checkout`
 
-Creates the payment link (Stripe Checkout) for a credit pack for the person to pay. Requires the billing:write permission and does not charge credits. The agent never enters payment details: hand the link to the person and check the balance with get_credit_balance afterwards. Purchased credits never expire. See the packs in get_pricing.
+Creates a hosted Stripe Checkout payment URL for a cumulative, non-expiring credit pack. Requires the billing:write scope, charges zero credits, and does not collect or process payment credentials (checkout is completed by the user on Stripe).
 
 - Equivalent HTTP route: `POST /v1/billing/checkout`
 - Permission: `billing:write`
@@ -1052,7 +1052,7 @@ Creates the payment link (Stripe Checkout) for a credit pack for the person to p
         "growth-10k",
         "scale-50k"
       ],
-      "description": "Pack identifier, as returned by get_pricing."
+      "description": "Identifier of the desired credit pack."
     }
   }
 }

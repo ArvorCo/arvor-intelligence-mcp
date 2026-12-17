@@ -259,7 +259,7 @@ No MCP, erros da API chegam como erro JSON-RPC com `data.httpStatus` e `data.err
 
 ### `search_fii_properties`
 
-Declarações de imóveis e terrenos de FIIs por município IBGE, fundo, ticker B3 ou ISIN em term, nome ou raio em metros (latitude e longitude juntas). Pontos estimados por endereço ou empreendimento. Consulte geocoding, cityBasis e locationReview para fonte e limites. Uma declaração não equivale a um prédio único. Segmento do fundo não confirma uso do imóvel. Use event para filtrar vacância positiva, aumento desde o trimestre anterior, obra em curso ou vacância e inadimplência simultâneas (vacant_delinquent). previous só compara declarações equivalentes.
+Declarações de imóveis e terrenos de FIIs por município IBGE, fundo, ticker B3 ou ISIN em term, nome ou raio em metros (latitude e longitude juntas). Pontos estimados por endereço ou empreendimento; os campos geocoding, cityBasis e locationReview informam a fonte e os limites. Uma declaração não equivale a um prédio único e o segmento do fundo não confirma o uso do imóvel. O parâmetro event filtra vacância positiva, aumento desde o trimestre anterior, obra em curso ou vacância e inadimplência simultâneas (vacant_delinquent). O campo previous compara apenas declarações equivalentes.
 
 - Rota HTTP equivalente: `POST /v1/cvm/properties`
 - Permissão: `geo:read`
@@ -316,7 +316,7 @@ Declarações de imóveis e terrenos de FIIs por município IBGE, fundo, ticker 
 
 ### `lookup_public_companies`
 
-Consulta empresas abertas por ticker, nome, logradouro ou CEP em term, CNPJ de empresa ou investida em cnpj, ou município IBGE. Sede e correspondência são endereços administrativos da CVM. Participação não prova controle. Separe contas individuais e consolidadas. Não infira faturamento local, crédito ou lojas abertas. Sinais de comunicados exigem leitura na fonte.
+Consulta empresas abertas por ticker, nome, logradouro ou CEP em term, CNPJ de empresa ou investida em cnpj, ou município IBGE. Sede e correspondência são endereços administrativos da CVM. Participação não comprova controle; contas individuais e consolidadas são retornadas separadamente. Dados cadastrais não indicam faturamento local, crédito ou lojas abertas; comunicados referenciam a fonte oficial.
 
 - Rota HTTP equivalente: `POST /v1/cvm/companies`
 - Permissão: `geo:read`
@@ -352,7 +352,7 @@ Consulta empresas abertas por ticker, nome, logradouro ou CEP em term, CNPJ de e
 
 ### `enrich_cep`
 
-Enriquece um CEP brasileiro até granularidade de setor censitário/zona/local, retornando Índice Arvor, métricas auditáveis (medidas vs estimadas), incerteza, ressalvas e `dataBasis` (renda em valores do mês de referência e escolaridade da PNAD, estimadas com Censo 2022 e PNAD Contínua do IBGE). Ao citar renda, escolaridade ou o índice, informe a referência e que são estimativas. Quando a camada de tecido empresarial está carregada, a resposta traz também o bloco `businessFabric` (agregados do cadastro de CNPJ da Receita Federal, com o mês de referência): nota de 0 a 1000 e faixa, nível dos dados (o próprio CEP, a região do CEP ou o município), contagens de empresas ativas, aberturas e baixas, componentes e taxas da região do CEP ou do município, segmentos e atividades em destaque com a comparação com o Brasil e os sinais área emergente, endereço de registro concentrado, potencial empresarial acima do esperado para a renda estimada e município com registros atraídos por incentivo fiscal (`flags.attractedRegistrations`: muitas empresas registradas ali funcionam em outros lugares, prática permitida por lei; os números de empresas não refletem só a atividade local e a nota vem nula porque não é comparável). Valor nulo é dado não divulgado para preservar o sigilo, nunca zero. Não traz CNPJ, nomes nem endereços de empresas. Quando há nota de tecido empresarial, ela entra no Índice Arvor com peso de 15% (`score.modelVersion` termina em v1.3) e o campo `scoreWithoutFabric` traz, só para comparação, o índice do mesmo lugar sem o tecido empresarial. Sem essa nota, o Índice Arvor é calculado sem o tecido empresarial (`score.modelVersion` termina em v1.2).
+Enriquece um CEP brasileiro até granularidade de setor censitário/zona/local, retornando Índice Arvor, métricas auditáveis (medidas vs estimadas), incerteza, ressalvas e `dataBasis` (renda em valores do mês de referência e escolaridade da PNAD, estimadas com Censo 2022 e PNAD Contínua do IBGE). Quando a camada de tecido empresarial está carregada, a resposta traz também o bloco `businessFabric` (agregados do cadastro de CNPJ da Receita Federal, com o mês de referência): nota de 0 a 1000 e faixa, nível dos dados (o próprio CEP, a região do CEP ou o município), contagens de empresas ativas, aberturas e baixas, componentes e taxas da região do CEP ou do município, segmentos e atividades em destaque com a comparação com o Brasil e os sinais área emergente, endereço de registro concentrado, potencial empresarial acima do esperado para a renda estimada e município com registros atraídos por incentivo fiscal (`flags.attractedRegistrations`: muitas empresas registradas ali funcionam em outros lugares, prática permitida por lei; os números de empresas não refletem só a atividade local e a nota vem nula porque não é comparável). Valor nulo é dado não divulgado para preservar o sigilo, nunca zero. Não traz CNPJ, nomes nem endereços de empresas. Quando há nota de tecido empresarial, ela entra no Índice Arvor com peso de 15% (`score.modelVersion` termina em v1.3) e o campo `scoreWithoutFabric` traz, só para comparação, o índice do mesmo lugar sem o tecido empresarial. Sem essa nota, o Índice Arvor é calculado sem o tecido empresarial (`score.modelVersion` termina em v1.2).
 
 - Rota HTTP equivalente: `GET /v1/enrich/cep/:cep`
 - Permissão: `geo:read`
@@ -610,7 +610,7 @@ Envia uma pergunta de acompanhamento contextual sobre uma execução de análise
   "properties": {
     "runId": {
       "type": "string",
-      "description": "Identificador runId retornado por run_territorial_analysis."
+      "description": "Identificador único (runId) de uma execução de análise territorial existente."
     },
     "question": {
       "type": "string",
@@ -647,7 +647,7 @@ Retorna o perfil territorial rural, climático e de logística de um município 
 
 ### `get_income_distribution`
 
-Renda mensal por município IBGE. Média, primeiro quartil, mediana, terceiro quartil e máximo amostral. Distinguir estimativa municipal, PNAD por domínio amostral e Censo municipal por pessoa. Sem inferências individuais. Consulta gratuita com geo:read. Preserve fontes, métodos, bases e ressalvas.
+Renda mensal por município IBGE: média, primeiro quartil, mediana, terceiro quartil e máximo amostral. Separa estimativa municipal, PNAD por domínio amostral e Censo municipal por pessoa. Dados estritamente agregados, sem inferências individuais. Consulta gratuita com geo:read; retorna fontes, métodos, bases e ressalvas.
 
 - Rota HTTP equivalente: `GET /v1/municipalities/:municipioIbgeId/income-distribution`
 - Permissão: `geo:read`
@@ -672,7 +672,7 @@ Renda mensal por município IBGE. Média, primeiro quartil, mediana, terceiro qu
 
 ### `get_municipal_gdp`
 
-PIB total municipal do IBGE em reais de 2023, população, PIB per capita calculado pela Arvor e equivalentes pelo IPCA. Inclui região imediata e microrregião histórica. Informe o código IBGE municipal. Preços atualizados não medem produção de outro ano. Sem PIB de bairro ou raio. Consulta gratuita com geo:read. Preserve fontes, métodos, bases e ressalvas.
+PIB total municipal do IBGE em reais de 2023, população, PIB per capita calculado pela Arvor e equivalentes atualizados pelo IPCA, consultados pelo código IBGE municipal de 7 dígitos. Inclui região imediata e microrregião histórica. Valores atualizados pelo IPCA não medem produção de outro ano; sem cobertura por bairro ou raio. Consulta gratuita com geo:read; retorna fontes, métodos, bases e ressalvas.
 
 - Rota HTTP equivalente: `GET /v1/municipalities/:municipioIbgeId/gdp`
 - Permissão: `geo:read`
@@ -697,7 +697,7 @@ PIB total municipal do IBGE em reais de 2023, população, PIB per capita calcul
 
 ### `get_municipal_census`
 
-Censo 2022 por município IBGE. Religião (10 anos ou mais) e internet domiciliar são estimativas da amostra. Cor ou raça, número de etnias e línguas indígenas são do universo. Uso descritivo municipal, sem perfil individual, segmentação ou score. Consulta gratuita com geo:read. Preserve fontes, métodos, bases e ressalvas.
+Censo 2022 por município IBGE. Religião (10 anos ou mais) e internet domiciliar são estimativas da amostra. Cor ou raça, número de etnias e línguas indígenas são do universo. Uso descritivo municipal, sem perfil individual, segmentação ou score. Consulta gratuita com geo:read; retorna fontes, métodos, bases e ressalvas.
 
 - Rota HTTP equivalente: `GET /v1/municipalities/:municipioIbgeId/census`
 - Permissão: `geo:read`
@@ -818,7 +818,7 @@ Recupera um laudo territorial já executado e seu histórico de perguntas de aco
   "properties": {
     "runId": {
       "type": "string",
-      "description": "Identificador runId retornado por run_territorial_analysis."
+      "description": "Identificador único (runId) de uma execução de análise territorial existente."
     }
   }
 }
@@ -921,7 +921,7 @@ Lista o catálogo público de playbooks territoriais e custos em créditos (grat
 
 ### `get_started`
 
-Comece por aqui. Sem chave e sem custo: explica o que a Arvor Intelligence entrega, como a pessoa se cadastra (a conta nasce com 100 créditos), como autenticar, quais ferramentas funcionam sem chave, quanto cada operação custa e como comprar créditos.
+Sem chave e sem custo: retorna o guia resumido da Arvor Intelligence com visão geral dos dados, créditos iniciais (100), métodos de autenticação, operações sem chave, custos em créditos e pacotes disponíveis.
 
 - Rota HTTP equivalente: `GET /v1/agents/guide`
 - Permissão: nenhuma (responde sem chave)
@@ -938,7 +938,7 @@ Comece por aqui. Sem chave e sem custo: explica o que a Arvor Intelligence entre
 
 ### `get_pricing`
 
-Sem chave e sem custo: tabela de preços em créditos por operação e por ferramenta, pacotes de créditos em reais com o preço por crédito e a permissão que cada ferramenta exige. Use antes de uma chamada paga para dizer à pessoa quanto vai custar.
+Sem chave e sem custo: retorna a tabela de preços em créditos por operação, pacotes de créditos cumulativos em reais (BRL) com preço por crédito e o escopo exigido por cada operação.
 
 - Rota HTTP equivalente: `GET /v1/billing/catalog`
 - Permissão: nenhuma (responde sem chave)
@@ -955,7 +955,7 @@ Sem chave e sem custo: tabela de preços em créditos por operação e por ferra
 
 ### `start_signup`
 
-Sem chave e sem custo: começa o cadastro ou a conexão de uma pessoa a partir do agente. Devolve um link e um código de oito letras para mostrar à pessoa e um deviceCode para guardar nesta sessão. Ela abre o link, entra ou cria a conta (100 créditos de boas-vindas), confere o código e aprova, escolhendo o limite de créditos da chave. Depois chame check_signup para receber a chave de API. O aceite dos termos e a aprovação são sempre da pessoa: nunca aprove por ela. O código vale 15 minutos.
+Sem chave e sem custo: inicia uma solicitação de cadastro ou conexão aprovada no navegador pelo titular da conta (100 créditos iniciais). Retorna a URL de aprovação, um código curto de oito letras, um deviceCode e a validade (15 minutos).
 
 - Rota HTTP equivalente: `POST /v1/agents/connect`
 - Permissão: nenhuma (responde sem chave)
@@ -971,7 +971,7 @@ Sem chave e sem custo: começa o cadastro ou a conexão de uma pessoa a partir d
       "type": "string",
       "minLength": 2,
       "maxLength": 60,
-      "description": "Nome do agente ou do aplicativo, mostrado à pessoa na tela de aprovação (letras, números, espaço, ponto, hífen e sublinhado). Exemplo: Claude Code."
+      "description": "Nome do aplicativo exibido na tela de aprovação (letras, números, espaço, ponto, hífen e sublinhado). Exemplo: Meu App."
     }
   }
 }
@@ -979,7 +979,7 @@ Sem chave e sem custo: começa o cadastro ou a conexão de uma pessoa a partir d
 
 ### `check_signup`
 
-Sem chave e sem custo: consulta o pedido aberto com start_signup. Enquanto a pessoa não responde, devolve status pending; chame de novo a cada 5 segundos. Quando ela aprova, devolve a chave de API uma única vez, com as permissões, o limite de créditos e a validade (90 dias). Guarde a chave na configuração do cliente MCP ou numa variável de ambiente e não a repita na conversa.
+Sem chave e sem custo: consulta o status de uma solicitação de conexão aberta via navegador pelo deviceCode. Retorna status pending (com intervalo sugerido de 5 segundos), expired, ou approved com a chave de API emitida uma única vez, seus escopos, limite de créditos e validade (90 dias).
 
 - Rota HTTP equivalente: `POST /v1/agents/connect/token`
 - Permissão: nenhuma (responde sem chave)
@@ -996,7 +996,7 @@ Sem chave e sem custo: consulta o pedido aberto com start_signup. Enquanto a pes
   "properties": {
     "deviceCode": {
       "type": "string",
-      "description": "O deviceCode devolvido por start_signup."
+      "description": "Identificador deviceCode de uma solicitação de conexão aberta."
     }
   }
 }
@@ -1004,7 +1004,7 @@ Sem chave e sem custo: consulta o pedido aberto com start_signup. Enquanto a pes
 
 ### `get_municipality_overview`
 
-Gratuito e sem chave de API: devolve todos os indicadores públicos abertos da Hero para qualquer um dos 5.570 municípios do Brasil a partir do código IBGE de 7 dígitos (use suggest_locations antes se só tiver o nome da cidade). Inclui Índice Arvor, renda domiciliar (P25/P50/P75/média com intervalo de 90%), escolaridade superior, taxa de homicídios (IPEA), preço residencial por m² de venda e aluguel (FipeZAP), população (Censo 2022) e PIB municipal, sempre com método, fonte, data de referência e ressalvas. Valor nulo é ausência ou sigilo estatístico, nunca zero.
+Gratuito e sem chave de API: devolve os indicadores públicos municipais para qualquer um dos 5.570 municípios do Brasil a partir do código IBGE de 7 dígitos. Inclui Índice Arvor, renda domiciliar (P25/P50/P75/média com intervalo de 90%), escolaridade superior, taxa de homicídios (IPEA), preço residencial por m² de venda e aluguel (FipeZAP), população (Censo 2022) e PIB municipal, acompanhados de método, fonte, data de referência e ressalvas. Valor nulo representa ausência ou sigilo estatístico, nunca zero.
 
 - Rota HTTP equivalente: `GET /v1/public/municipalities/:municipioIbgeId`
 - Permissão: nenhuma (responde sem chave)
@@ -1029,7 +1029,7 @@ Gratuito e sem chave de API: devolve todos os indicadores públicos abertos da H
 
 ### `create_credit_checkout`
 
-Cria o link de pagamento (Stripe Checkout) de um pacote de créditos para a pessoa pagar. Exige a permissão billing:write e não debita créditos. O agente nunca informa dados de pagamento: entregue o link à pessoa e confira o saldo com get_credit_balance depois. Créditos comprados não expiram. Veja os pacotes em get_pricing.
+Gera uma URL de pagamento hospedada no Stripe Checkout para compra de um pacote de créditos cumulativos sem expiração. Exige permissão billing:write, não debita créditos e não coleta nem processa dados de pagamento (o pagamento é concluído pelo usuário no Stripe).
 
 - Rota HTTP equivalente: `POST /v1/billing/checkout`
 - Permissão: `billing:write`
@@ -1054,7 +1054,7 @@ Cria o link de pagamento (Stripe Checkout) de um pacote de créditos para a pess
         "growth-10k",
         "scale-50k"
       ],
-      "description": "Identificador do pacote, como devolvido por get_pricing."
+      "description": "Identificador do pacote de créditos desejado."
     }
   }
 }
