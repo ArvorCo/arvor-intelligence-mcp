@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "arvor-intelligence": {
+      "type": "http",
+      "url": "https://ai.arvor.co/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ARVOR_API_KEY}"
+      }
+    }
+  }
+}

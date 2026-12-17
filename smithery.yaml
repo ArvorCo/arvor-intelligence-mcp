@@ -1,0 +1,11 @@
+runtime: "container"
+startCommand:
+  type: "http"
+  url: "https://ai.arvor.co/mcp"
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: "Arvor Intelligence API Key"
+        description: "Optional Bearer API key (get 100 free welcome credits at https://intelligence.arvor.co/console/api-keys or via start_signup)."

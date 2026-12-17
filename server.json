@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.arvor/intelligence",
+  "description": "Brazil location intelligence by CEP, address or city. Pay per use; 6 tools need no key.",
+  "version": "0.5.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai.arvor.co/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <API key>. Optional: six tools answer without it, and start_signup obtains a key the person approves in the browser. Or create one at https://intelligence.arvor.co/console/api-keys.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

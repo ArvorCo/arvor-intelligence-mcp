@@ -1,0 +1,14 @@
+{
+  "name": "arvor",
+  "owner": { "name": "Arvor", "url": "https://arvor.co" },
+  "plugins": [
+    {
+      "name": "arvor-intelligence",
+      "source": "./",
+      "description": "Brazil territorial & location intelligence (CEP, census tract, municipality): remote MCP server + Agent Skills for lookup, signup, and credit top-up.",
+      "version": "0.5.0",
+      "category": "data",
+      "tags": ["brazil", "brasil", "cep", "ibge", "census", "location-intelligence", "geomarketing", "mcp"]
+    }
+  ]
+}

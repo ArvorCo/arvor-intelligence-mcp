@@ -1,0 +1,25 @@
+{
+  "name": "arvor-intelligence",
+  "version": "0.5.0",
+  "description": "Brazil territorial intelligence by CEP, address, coordinates or municipality via remote MCP server (https://ai.arvor.co/mcp) and Agent Skills.",
+  "contextFileName": "GEMINI.md",
+  "skills": [
+    "skills/arvor-intelligence",
+    "skills/arvor-intelligence-conta"
+  ],
+  "settings": [
+    {
+      "name": "ARVOR_API_KEY",
+      "description": "Optional Arvor Intelligence API key. Leave blank to start with the 6 free tools or call start_signup to get 100 welcome credits.",
+      "envVar": "ARVOR_API_KEY"
+    }
+  ],
+  "mcpServers": {
+    "arvor-intelligence": {
+      "httpUrl": "https://ai.arvor.co/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ARVOR_API_KEY}"
+      }
+    }
+  }
+}
