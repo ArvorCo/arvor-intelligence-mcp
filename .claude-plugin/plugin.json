@@ -1,14 +1,27 @@
 {
   "name": "arvor-intelligence",
-  "version": "0.5.1",
+  "displayName": "Arvor Intelligence",
+  "version": "0.5.2",
   "description": "Brazil territorial intelligence by CEP, address, coordinates or municipality: remote pay-per-use MCP server (7 free tools, no key needed) and Agent Skills.",
-  "author": { "name": "Arvor", "url": "https://arvor.co" },
+  "author": {
+    "name": "Arvor",
+    "url": "https://arvor.co"
+  },
   "homepage": "https://intelligence.arvor.co/developers",
   "repository": "https://github.com/ArvorCo/arvor-intelligence-mcp",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://intelligence.arvor.co/privacidade",
-  "keywords": ["brazil", "brasil", "cep", "censo", "ibge", "geomarketing", "location-intelligence", "mcp"],
+  "keywords": [
+    "brazil",
+    "brasil",
+    "cep",
+    "censo",
+    "ibge",
+    "geomarketing",
+    "location-intelligence",
+    "mcp"
+  ],
   "skills": "./skills",
   "userConfig": {
     "arvor_api_key": {
@@ -23,7 +36,9 @@
     "arvor-intelligence": {
       "type": "http",
       "url": "https://ai.arvor.co/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.arvor_api_key}" }
+      "headers": {
+        "Authorization": "Bearer ${user_config.arvor_api_key}"
+      }
     }
   }
 }
