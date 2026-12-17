@@ -2,7 +2,7 @@
 
 > Inteligência territorial do Brasil para empresas: um CEP, endereço, coordenada ou município entra e saem indicadores de renda, escolaridade, demografia, segurança, tecido empresarial, imóveis de fundos, agro e clima, com o Índice Arvor de 0 a 1000, fonte, data e método de cada número. API HTTP e servidor MCP remoto, pagos por uso em créditos que não expiram.
 
-In short (English): territorial intelligence for Brazil as a pay-per-use HTTP API and remote MCP server. Send a postal code (CEP), address, coordinate or municipality; get income, education, demographics, safety, business density, listed real-estate funds, agribusiness and climate indicators with source, date and method. 6 tools work without a key (start with `get_started`). Everything else needs an API key. An agent can start the sign-up itself with `start_signup`: the person opens a link, signs in or creates the account, approves a short code, and the agent receives a spend-capped key. The account starts with 100 free credits.
+In short (English): territorial intelligence for Brazil as a pay-per-use HTTP API and remote MCP server. Send a postal code (CEP), address, coordinate or municipality; get income, education, demographics, safety, business density, listed real-estate funds, agribusiness and climate indicators with source, date and method. 7 tools work without a key (start with `get_started`). Everything else needs an API key. An agent can start the sign-up itself with `start_signup`: the person opens a link, signs in or creates the account, approves a short code, and the agent receives a spend-capped key. The account starts with 100 free credits.
 
 - Cobertura: os 5.570 municípios do Brasil, os setores censitários do Censo 2022 e os CEPs de oito dígitos.
 - Unidade de análise: o território (setor censitário, CEP, bairro ou município), nunca uma pessoa.
@@ -50,7 +50,7 @@ Sem o cabeçalho, o servidor continua respondendo `initialize`, `tools/list` e a
 
 ## 3. Sem conta ou sem chave
 
-Ferramentas livres: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`.
+Ferramentas livres: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`, `get_municipality_overview`.
 
 Uma ferramenta que exige chave, chamada sem chave, responde HTTP 200 com `isError: true` e este corpo:
 
@@ -76,7 +76,8 @@ Uma ferramenta que exige chave, chamada sem chave, responde HTTP 200 com `isErro
     "start_signup",
     "check_signup",
     "list_playbooks",
-    "suggest_locations"
+    "suggest_locations",
+    "get_municipality_overview"
   ]
 }
 ```
@@ -227,7 +228,7 @@ No MCP, erros da API chegam como erro JSON-RPC com `data.httpStatus` e `data.err
 
 ## 8. Ferramentas MCP
 
-25 ferramentas. Resumo de permissão e custo:
+26 ferramentas. Resumo de permissão e custo:
 
 - `search_fii_properties` (permissão `geo:read`): Sem custo.
 - `lookup_public_companies` (permissão `geo:read`): Sem custo.
@@ -253,6 +254,7 @@ No MCP, erros da API chegam como erro JSON-RPC com `data.httpStatus` e `data.err
 - `get_pricing` (sem chave): Sem custo.
 - `start_signup` (sem chave): Sem custo.
 - `check_signup` (sem chave): Sem custo.
+- `get_municipality_overview` (sem chave): Sem custo.
 - `create_credit_checkout` (permissão `billing:write`): Sem custo.
 
 ### `search_fii_properties`
@@ -995,6 +997,31 @@ Sem chave e sem custo: consulta o pedido aberto com start_signup. Enquanto a pes
     "deviceCode": {
       "type": "string",
       "description": "O deviceCode devolvido por start_signup."
+    }
+  }
+}
+```
+
+### `get_municipality_overview`
+
+Gratuito e sem chave de API: devolve todos os indicadores públicos abertos da Hero para qualquer um dos 5.570 municípios do Brasil a partir do código IBGE de 7 dígitos (use suggest_locations antes se só tiver o nome da cidade). Inclui Índice Arvor, renda domiciliar (P25/P50/P75/média com intervalo de 90%), escolaridade superior, taxa de homicídios (IPEA), preço residencial por m² de venda e aluguel (FipeZAP), população (Censo 2022) e PIB municipal, sempre com método, fonte, data de referência e ressalvas. Valor nulo é ausência ou sigilo estatístico, nunca zero.
+
+- Rota HTTP equivalente: `GET /v1/public/municipalities/:municipioIbgeId`
+- Permissão: nenhuma (responde sem chave)
+- Custo: Sem custo.
+- Entrada (JSON Schema):
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "municipioIbgeId"
+  ],
+  "properties": {
+    "municipioIbgeId": {
+      "type": "string",
+      "description": "Código IBGE do município com 7 dígitos (ex.: '3550308' para São Paulo, '3509502' para Campinas)."
     }
   }
 }

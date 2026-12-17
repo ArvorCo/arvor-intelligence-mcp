@@ -48,7 +48,7 @@ Sin el encabezado, el servidor sigue respondiendo `initialize`, `tools/list` y l
 
 ## 3. Sin cuenta o sin clave
 
-Herramientas libres: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`.
+Herramientas libres: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`, `get_municipality_overview`.
 
 Una herramienta que exige clave, llamada sin clave, responde HTTP 200 con `isError: true` y este cuerpo:
 
@@ -74,7 +74,8 @@ Una herramienta que exige clave, llamada sin clave, responde HTTP 200 con `isErr
     "start_signup",
     "check_signup",
     "list_playbooks",
-    "suggest_locations"
+    "suggest_locations",
+    "get_municipality_overview"
   ]
 }
 ```
@@ -225,7 +226,7 @@ En el MCP, los errores de la API llegan como error JSON-RPC con `data.httpStatus
 
 ## 8. Herramientas MCP
 
-25 herramientas. Resumen de permiso y costo:
+26 herramientas. Resumen de permiso y costo:
 
 - `search_fii_properties` (permiso `geo:read`): Sin costo.
 - `lookup_public_companies` (permiso `geo:read`): Sin costo.
@@ -251,6 +252,7 @@ En el MCP, los errores de la API llegan como error JSON-RPC con `data.httpStatus
 - `get_pricing` (sin clave): Sin costo.
 - `start_signup` (sin clave): Sin costo.
 - `check_signup` (sin clave): Sin costo.
+- `get_municipality_overview` (sin clave): Sin costo.
 - `create_credit_checkout` (permiso `billing:write`): Sin costo.
 
 ### `search_fii_properties`
@@ -993,6 +995,31 @@ Sin clave y sin costo: consulta la solicitud abierta con start_signup. Mientras 
     "deviceCode": {
       "type": "string",
       "description": "El deviceCode devuelto por start_signup."
+    }
+  }
+}
+```
+
+### `get_municipality_overview`
+
+Gratuito y sin clave de API: devuelve todos los indicadores públicos abiertos para cualquiera de los 5.570 municipios de Brasil a partir del código IBGE de 7 dígitos (usa suggest_locations antes si solo tienes el nombre de la ciudad). Incluye Índice Arvor, ingreso del hogar (P25/P50/P75/promedio con IC 90%), educación superior, tasa de homicidios (IPEA), precio residencial por m² de venta y alquiler (FipeZAP), población (Censo 2022) y PIB municipal, siempre con método, fuente, fecha de referencia y salvedades. Nulo significa ausencia o secreto estadístico, nunca cero.
+
+- Ruta HTTP equivalente: `GET /v1/public/municipalities/:municipioIbgeId`
+- Permiso: ninguno (responde sin clave)
+- Costo: Sin costo.
+- Entrada (JSON Schema):
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "municipioIbgeId"
+  ],
+  "properties": {
+    "municipioIbgeId": {
+      "type": "string",
+      "description": "Código IBGE del municipio de 7 dígitos (ej.: '3550308' para São Paulo, '3509502' para Campinas)."
     }
   }
 }

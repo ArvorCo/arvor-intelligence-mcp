@@ -48,7 +48,7 @@ Without the header, the server still answers `initialize`, `tools/list` and the 
 
 ## 3. No account or no key
 
-Free tools: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`.
+Free tools: `get_started`, `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations`, `get_municipality_overview`.
 
 A tool that requires a key, called without one, answers HTTP 200 with `isError: true` and this body:
 
@@ -74,7 +74,8 @@ A tool that requires a key, called without one, answers HTTP 200 with `isError: 
     "start_signup",
     "check_signup",
     "list_playbooks",
-    "suggest_locations"
+    "suggest_locations",
+    "get_municipality_overview"
   ]
 }
 ```
@@ -225,7 +226,7 @@ On the MCP, API errors arrive as a JSON-RPC error with `data.httpStatus` and `da
 
 ## 8. MCP tools
 
-25 tools. Summary of permission and cost:
+26 tools. Summary of permission and cost:
 
 - `search_fii_properties` (permission `geo:read`): Free.
 - `lookup_public_companies` (permission `geo:read`): Free.
@@ -251,6 +252,7 @@ On the MCP, API errors arrive as a JSON-RPC error with `data.httpStatus` and `da
 - `get_pricing` (no key): Free.
 - `start_signup` (no key): Free.
 - `check_signup` (no key): Free.
+- `get_municipality_overview` (no key): Free.
 - `create_credit_checkout` (permission `billing:write`): Free.
 
 ### `search_fii_properties`
@@ -993,6 +995,31 @@ No key and no cost: checks the request opened with start_signup. While the perso
     "deviceCode": {
       "type": "string",
       "description": "The deviceCode returned by start_signup."
+    }
+  }
+}
+```
+
+### `get_municipality_overview`
+
+Free and no API key required: returns all public Hero indicators for any of Brazil's 5,570 municipalities from its 7-digit IBGE code (call suggest_locations first if you only have the city name). Includes Arvor Index, household income (P25/P50/P75/mean with 90% CI), higher education share, IPEA homicide rate, FipeZAP residential sale and rent per m², Census 2022 population, and municipal GDP — each with method, source, reference date, and caveats. Null means missing or suppressed, never zero.
+
+- Equivalent HTTP route: `GET /v1/public/municipalities/:municipioIbgeId`
+- Permission: none (answers without a key)
+- Cost: Free.
+- Input (JSON Schema):
+
+```json
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "municipioIbgeId"
+  ],
+  "properties": {
+    "municipioIbgeId": {
+      "type": "string",
+      "description": "7-digit IBGE municipality code (e.g. '3550308' for São Paulo, '3509502' for Campinas)."
     }
   }
 }

@@ -13,14 +13,15 @@ Territorial data of Brazil for business decisions. The unit is always the territ
 ## First step
 
 1. Call `get_started`. It works without a key and returns the guide in JSON: sign-up, prices, packs and rules.
-2. `get_pricing`, `start_signup`, `check_signup`, `list_playbooks` and `suggest_locations` also work without a key.
-3. If a tool answers `code: "API_KEY_MISSING"`, the person has not set up the key yet. Call `start_signup` and follow the `arvor-intelligence-conta` skill: they approve in the browser and `check_signup` returns the key. The account starts with 100 credits.
+2. `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations` and `get_municipality_overview` (open Hero indicators for all 5,570 municipalities) also work without a key.
+3. If a tool answers `code: "API_KEY_MISSING"` (or HTTP 401 with OAuth), the person has not connected an account yet. In OAuth 2.1 clients, approve the connection; otherwise call `start_signup` and follow the `arvor-intelligence-conta` skill. The account starts with 100 credits.
 
 ## Which tool to use
 
 | Need | Tool | Cost |
 |---|---|---|
 | Find a city's IBGE code | `suggest_locations` | free, no key |
+| Open municipality overview (Arvor Index, income, safety, property m², population, GDP) | `get_municipality_overview` | free, no key |
 | Indicators and Arvor Index of a CEP | `enrich_cep` | 1 credit |
 | The same from latitude and longitude | `enrich_coordinates` | 2 credits |
 | Free text (address, city, CEP) to territory | `resolve_search` | 1 credit |

@@ -1,7 +1,7 @@
 {
   "name": "arvor-intelligence",
-  "version": "0.5.0",
-  "description": "Brazil territorial intelligence by CEP, address, coordinates or municipality: remote pay-per-use MCP server (6 free tools, no key needed) and Agent Skills.",
+  "version": "0.5.1",
+  "description": "Brazil territorial intelligence by CEP, address, coordinates or municipality: remote pay-per-use MCP server (7 free tools, no key needed) and Agent Skills.",
   "author": { "name": "Arvor", "url": "https://arvor.co" },
   "homepage": "https://intelligence.arvor.co/developers",
   "repository": "https://github.com/ArvorCo/arvor-intelligence-mcp",
@@ -14,7 +14,7 @@
     "arvor_api_key": {
       "type": "string",
       "title": "Arvor Intelligence API Key",
-      "description": "Optional. Six tools work without a key (including start_signup to obtain a key in your browser with 100 free welcome credits). Or create a key at https://intelligence.arvor.co/console/api-keys.",
+      "description": "Optional. Seven tools work without a key (including start_signup to obtain a key in your browser with 100 free welcome credits). Or create a key at https://intelligence.arvor.co/console/api-keys.",
       "sensitive": true,
       "required": false
     }

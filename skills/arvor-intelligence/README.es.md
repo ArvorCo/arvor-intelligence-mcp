@@ -13,14 +13,15 @@ Datos territoriales de Brasil para decisiones de negocio. La unidad es siempre e
 ## Primer paso
 
 1. Llama a `get_started`. Funciona sin clave y devuelve la guía en JSON: registro, precios, paquetes y reglas.
-2. Sin clave también funcionan `get_pricing`, `start_signup`, `check_signup`, `list_playbooks` y `suggest_locations`.
-3. Si una herramienta responde `code: "API_KEY_MISSING"`, la persona todavía no configuró la clave. Llama a `start_signup` y sigue la skill `arvor-intelligence-conta`: ella aprueba en el navegador y `check_signup` devuelve la clave. La cuenta empieza con 100 créditos.
+2. Sin clave también funcionan `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations` y `get_municipality_overview` (indicadores públicos abiertos para los 5.570 municipios).
+3. Si una herramienta responde `code: "API_KEY_MISSING"` (o HTTP 401 con OAuth), la persona todavía no conectó su cuenta. En clientes OAuth 2.1, aprueba la conexión; de lo contrario llama a `start_signup` y sigue la skill `arvor-intelligence-conta`. La cuenta empieza con 100 créditos.
 
 ## Qué herramienta usar
 
 | Necesidad | Herramienta | Costo |
 |---|---|---|
 | Encontrar el código IBGE de una ciudad | `suggest_locations` | sin costo, sin clave |
+| Resumen abierto del municipio (Índice Arvor, ingreso, seguridad, m², población, PIB) | `get_municipality_overview` | sin costo, sin clave |
 | Indicadores e Índice Arvor de un CEP | `enrich_cep` | 1 crédito |
 | Lo mismo a partir de latitud y longitud | `enrich_coordinates` | 2 créditos |
 | Texto libre (dirección, ciudad, CEP) a territorio | `resolve_search` | 1 crédito |

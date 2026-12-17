@@ -16,14 +16,15 @@ Dados territoriais do Brasil para decisões de negócio. A unidade é sempre o t
 ## Primeiro passo
 
 1. Chame `get_started`. Funciona sem chave e devolve o guia em JSON: cadastro, preços, pacotes e regras.
-2. Sem chave também funcionam `get_pricing`, `start_signup`, `check_signup`, `list_playbooks` e `suggest_locations`.
-3. Se uma ferramenta responder `code: "API_KEY_MISSING"`, a pessoa ainda não configurou a chave. Chame `start_signup` e siga a skill `arvor-intelligence-conta`: ela aprova no navegador e `check_signup` devolve a chave. A conta nasce com 100 créditos.
+2. Sem chave também funcionam `get_pricing`, `start_signup`, `check_signup`, `list_playbooks`, `suggest_locations` e `get_municipality_overview` (todos os dados públicos da Hero para os 5.570 municípios).
+3. Se uma ferramenta responder `code: "API_KEY_MISSING"` (ou HTTP 401 com OAuth), a pessoa ainda não conectou a conta. Em clientes com OAuth 2.1, basta aprovar a conexão; em agentes sem OAuth, chame `start_signup` e siga a skill `arvor-intelligence-conta`. A conta nasce com 100 créditos.
 
 ## Qual ferramenta usar
 
 | Necessidade | Ferramenta | Custo |
 |---|---|---|
 | Achar o código IBGE de uma cidade | `suggest_locations` | sem custo, sem chave |
+| Resumo aberto do município (Índice Arvor, renda, segurança, m², população, PIB) | `get_municipality_overview` | sem custo, sem chave |
 | Indicadores e Índice Arvor de um CEP | `enrich_cep` | 1 crédito |
 | O mesmo a partir de latitude e longitude | `enrich_coordinates` | 2 créditos |
 | Texto livre (endereço, cidade, CEP) para território | `resolve_search` | 1 crédito |
